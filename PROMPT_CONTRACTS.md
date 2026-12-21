@@ -1521,9 +1521,11 @@ commit, normal non-force push, checkpoint or backup, deployment, bounded
 operational acceptance probes, no-provider or bounded verification, restart
 persistence, and one terminal implementation report. A failed gate stops the
 sequence; credentials and private data remain protected. Its evidence remains
-non-independent. Local staging and one commit are named individually; a push
-is included only when the grant separately names its destination and approved
-publication boundary, and withholding it leaves a verified local candidate.
+non-independent. Staging, one commit, and a push are each included only when
+the grant names that stage individually, and the envelope ends at its last
+granted stage ([AP §5](AP.md#5-task-authority)); a push additionally needs its
+own explicit destination, publication decision, and host/remote and network
+scope.
 
 E3 may allow that implementation envelope while requiring `Independent
 acceptance: required-separate-fresh-worker`. The implementation Worker never
@@ -2573,9 +2575,10 @@ risk, cross-cutting scope, or safety requires it.
   commands, dependency, network, browser, secret, filesystem, and Git authority.
 - **Evidence**: repository gate, mandatory reading, accepted decisions, tests,
   direct behavior, diff, and public verification when authorized.
-- **Output**: implementation, validation, one local commit, a push only when
-  the grant separately specifies it, and a report beginning
-  `### Report for ORCHESTRATOR_CHAT`.
+- **Output**: implementation, validation, the Git stages the grant names
+  individually (staging, one commit, a separately specified push), ending at
+  the last granted stage under [AP §5](AP.md#5-task-authority), and a report
+  beginning `### Report for ORCHESTRATOR_CHAT`.
 - **Transition owner**: Orchestrator accepts, corrects, requests diagnostic, or
   starts another phase.
 - **Stopping rule**: stop on failed gates, missing authority, unsafe secrets,
@@ -2583,9 +2586,9 @@ risk, cross-cutting scope, or safety requires it.
   authority, or completed acceptance criteria and verification.
 
 The implementation prompt may combine related inspection, research,
-architecture recording, tests, documentation, one normal commit and a
-separately specified push, and evidence reporting only when all serve the same
-primary outcome.
+architecture recording, tests, documentation, and the individually granted
+Git stages, and evidence reporting only when all serve the same primary
+outcome.
 
 After a separate preflight PASS, the implementation prompt includes exact
 verified state, approved mutation boundary, checkpoint or backup, rollback,

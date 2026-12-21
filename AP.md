@@ -1519,16 +1519,20 @@ when scope is exact, recovery is defined, credentials and private data remain
 protected, every failed gate stops the sequence, and the operation is not E4.
 Its evidence remains non-independent.
 
-A project Git grant for one preapproved slice names exact local staging, one
-commit with its subject and expected parent, and, only when the grant
-separately specifies the destination and approves the publication boundary, a
-normal non-force push. Withholding the push leaves a verified local candidate;
-stage-only and read-only grants remain valid. A push additionally requires
-matching host/remote and network authority. Neither project nor trace Git
-permission includes force, history rewriting, broad staging, configuration or
-credential changes, deployment, or standing permission. Detection:
-**artifact-detectable**, on the project Git grant, staged paths, commit, and
-any push readback.
+A project Git grant for one preapproved slice names each authorized Git stage
+individually: exact local staging; one commit limited to its exact paths,
+subject, and expected parent; and a normal non-force push only when the grant
+separately specifies its destination, records the publication decision, grants
+matching host/remote and network authority, and names its gates. The
+authorized stopping point follows the granted stages: a verified working diff
+when no Git write is granted, verified exact index contents when only staging
+is granted, and the verified local commit when the commit is granted and the
+push withheld. A profile, an output expectation, or a withheld push never
+requires or authorizes a commit; stage-only, no-Git-write, and read-only tasks
+remain valid. Neither project nor trace Git permission includes force, history
+rewriting, broad staging, configuration or credential changes, deployment, or
+standing permission. Detection: **artifact-detectable**, on the project Git
+grant, staged paths, commit, and any push readback.
 
 An independent acceptance envelope is always separate from implementation. E3
 may allow one combined implementation envelope while requiring final acceptance
@@ -3145,11 +3149,12 @@ when independence, context integrity, or risk requires it; a healthy current
 session is preferred for approved continuation when its repository model
 reduces implementation error. The task may combine tightly related
 inspection, research, architecture recording, implementation, tests,
-documentation, one normal commit, a push only when the grant separately
-specifies it, and evidence reporting when all serve one primary outcome.
-Withheld publication leaves the slice complete at one verified local commit.
-Detection: **artifact-detectable**, on the grant's named Git stages and the
-terminal report's Git result.
+documentation, the Git stages the grant names individually, and evidence
+reporting when all serve one primary outcome. The slice is complete at the
+last granted stage under [Task Authority](#5-task-authority); withheld
+publication leaves it complete at the verified local commit only when a commit
+was granted. Detection: **artifact-detectable**, on the grant's named Git
+stages and the terminal report's Git result.
 
 The task must not combine unrelated features, speculative refactors,
 independent product decisions, broad cleanup, or operational mutations merely
