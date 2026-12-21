@@ -127,6 +127,14 @@ Before committing an AP update in a consuming project:
   [consumed coordinates](AP.md#consumed-coordinates) against the new pin, and
   update consumer-owned conventions and any consumer file that pins the AP
   commit in the same pin change;
+- review the changed trace and Git defaults against the new pin:
+  [direct persistence](AP.md#direct-persistence-of-trace-artifacts),
+  [trace Git authority](AP.md#trace-git-authority) including the
+  ChatOrchestrator executor rule, the bounded
+  [Worker archival exception](AP.md#worker-archival-exception), the separate
+  `Trace Git receipt`, and the optional project push inside one grant; update
+  consumer-owned conventions that assumed the Cooperator as default prompt
+  persister or trace Git actor;
 - when the pin includes `ap bundle`, review ChatOrchestrator offline-transport
   UX (`ap bundle <project> --initial` from the standalone AP checkout) against
   [ADR-0025](docs/adr/0025-chatorchestrator-offline-bundle-transport.md);

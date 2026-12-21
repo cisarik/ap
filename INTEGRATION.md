@@ -98,7 +98,9 @@ block:
   exclusions; and
 - an optional pointer to the activated trace's local filename grammar, which
   may also name run-map and handout files; its delivery declarations default
-  to [direct-write report persistence](AP.md#direct-write-report-persistence).
+  to [direct-write report persistence](AP.md#direct-write-report-persistence)
+  and [direct persistence of Orchestrator-authored artifacts](AP.md#direct-persistence-of-trace-artifacts),
+  with trace Git archival under [RF-19 trace Git authority](AP.md#trace-git-authority).
 
 Do not edit, refresh, or migrate the managed block for these declarations, and
 do not rerun `init` merely to advertise them. Absence of a declaration
@@ -138,7 +140,8 @@ AP records stay the authority grant.
 ChatOrchestrator inspection clones may be reconstructed from an `ap bundle`
 offline transport as described in [AP §3](AP.md#3-instances-sessions-and-worker-session-profiles)
 and [ADR-0025](docs/adr/0025-chatorchestrator-offline-bundle-transport.md). The
-clone is committed-state cache, not the Cooperator worktree.
+clone is committed-state cache, not the Cooperator worktree, and never the
+trace working copy for archival.
 
 ## Clone Workflow
 

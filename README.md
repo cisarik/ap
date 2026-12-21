@@ -16,7 +16,7 @@ Canonical repository: `https://github.com/cisarik/ap`
 |---|---|---|
 | protocol meaning and convergence | [AP.md](AP.md) | sole live normative protocol and semantic owner |
 | per-role minimum reading before first exchange | [Per-Role Minimum-Reading Spine](AP.md#per-role-minimum-reading-spine) | owned in AP.md; floor, never a ceiling |
-| exact prompt/report fields, exchange coordinates, and standard trace grammar | [PROMPT_CONTRACTS.md](PROMPT_CONTRACTS.md) | structural projection |
+| exact prompt/report fields, exchange coordinates, standard trace grammar, and activated trace persistence and Git rows | [PROMPT_CONTRACTS.md](PROMPT_CONTRACTS.md) | structural projection |
 | role decisions | [AP_ORCHESTRATOR.md](AP_ORCHESTRATOR.md), [AP_WORKER.md](AP_WORKER.md) | operational projections |
 | continuation after a pause | [Continuation Bootstrap](AP_ORCHESTRATOR.md#continuation-bootstrap) | operational entry point to the two-stage AP rule |
 | run-level preparation across several logical wholes | [Run-Level Handouts](AP.md#run-level-handouts), [Run-Scoped Orchestration](AP_ORCHESTRATOR.md#run-scoped-orchestration) | AP-owned rule and its operational checklist |
@@ -42,6 +42,10 @@ owned by [AP planning](AP.md#orchestration-planning-and-implementation-planning)
 owns universal logical-whole, Worker-session, exchange, and external-trace
 meaning. An external analytic-development trace is subordinate historical
 evidence and remains optional unless authorized project rules activate it.
+On an activated trace a capable, permitted author persists its own artifacts
+directly; trace Git archival needs a separate exact grant for a capable
+executor, and a project Git grant never reaches the trace repository or the
+reverse ([RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity)).
 Continuation begins read-only and preserves an already selected/planned whole;
 a new bounded objective needs Cooperator selection before a current mutation
 grant. Optional declared upgrade

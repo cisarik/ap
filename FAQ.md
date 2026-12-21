@@ -175,8 +175,20 @@ current evidence. See
 Adding the exact pair together avoids prompt-first dirty-worktree and
 self-reference loops and prevents an archive from implying an outcome that did
 not occur. Archive time proves archival, not delivery. A truthful interruption
-companion is used only when no terminal report exists. See
+companion is used only when no terminal report exists. A commit that exists
+without its receipt is verified and its receipt recovered, never repeated. See
 [RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity).
+
+## Who commits a prompt/report pair to the trace repository?
+
+A capable executor holding an exact trace Git grant, named before a Git-backed
+exchange is issued: normally the direct Orchestrator, the Cooperator as the
+named fallback, or a Worker only under the separately granted bounded
+exception and only after its report is frozen and verified. The grant binds
+one repository and never reaches the project repository or the reverse, and
+the result is a separate receipt outside the report. See
+[RF-19](AP.md#trace-git-authority) and
+[AP §9](AP.md#9-git-and-remote-safety).
 
 ## What are the four routing states?
 
@@ -274,7 +286,10 @@ granted report write. File preparation, authorship, reconciliation, and Git
 operations stay distinct under
 [RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity);
 [completion recovery](AP.md#planning-budget-and-expiry) handles client-restricted
-writes or missing report rendering without reopening a frozen plan.
+writes or missing report rendering without reopening a frozen plan. A capable,
+permitted Orchestrator likewise persists its own prompts, notes, handouts, and
+authored evidence directly
+([RF-19 direct persistence](AP.md#direct-persistence-of-trace-artifacts)).
 
 ## What is a run-scoped (Master) Orchestrator?
 

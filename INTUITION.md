@@ -43,7 +43,7 @@ inside the accepted plan. Owner:
 |---|---|
 | synthesize and readiness-review Worker grants | author AP or protocol content |
 | read-only inspection and preflight | implementation PASS on a material candidate |
-| RF-19 exact preparation and separately authorized archival | any acceptance requiring independence |
+| RF-19 direct persistence of own trace artifacts and separately authorized trace archival | any acceptance requiring independence |
 | dispatch-worktree create/remove when the plan names it | publication, deployment, production |
 | required delivery capsule with project extensions | consumer pin updates |
 | restore and clean own routing state | host, credential, or account changes |
@@ -123,6 +123,11 @@ no task authority.
 - Dispatch unavailable, opted out (P14), or unable to deliver the complete
   prompt → copy-paste the complete prompt; see
   [Session-And-Mode Routing](PROMPT_CONTRACTS.md#session-and-mode-routing-contract).
+- Trace pair left unarchivable because no capable executor holds an exact
+  conditional grant → hold issuance or choose a permitted non-Git route; see
+  [RF-19 trace Git authority](AP.md#trace-git-authority).
+- Trace grant used for a project push, or a project grant for trace archival →
+  invalid; see [AP §9](AP.md#9-git-and-remote-safety).
 
 ## Related Owners
 

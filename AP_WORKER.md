@@ -75,7 +75,11 @@ positive authority; contradictory axes stop under
 [§18](AP.md#18-stopping-conditions). Apply
 [RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity) to
 prepared-prompt reuse, any existing report including an empty file, and separate
-Git ownership. Surface a missing grant or blocked destination early; use the
+Git ownership. A `Trace Git authority` value that is only a separate grant
+reference conveys no Git permission; only an exact current transaction granted
+to you authorizes the bounded
+[Worker archival exception](AP.md#worker-archival-exception). Surface a
+missing grant or blocked destination early; use the
 prompt's independently permitted output route. The finishing sequence is in
 [Reporting](#reporting).
 
@@ -210,6 +214,15 @@ and config operations. Review exact changed paths and the staged diff before a
 commit. Verify the required remote gate before a push. Never infer authority for
 `git add .`, `git add -A`, force push, history rewrite, or destructive recovery.
 
+Match each operation to the grant bound to that repository: a project grant
+covers only its named source paths, commit, and separately specified push, and
+a trace grant covers only its named trace transaction; neither transfers to the
+other repository. Under a separately granted
+[Worker archival exception](AP.md#worker-archival-exception), freeze and fully
+verify the saved report first, perform the bounded transaction before terminal
+notice while authority is live, and return a separate receipt. The report never
+contains its own commit identifier or claims its own archival success.
+
 ## Activated Surface Rules
 
 Apply a surface annex only when the prompt activates and authorizes it:
@@ -288,14 +301,17 @@ through this finishing sequence:
 3. Read back the complete saved content; verify its first line, coordinates,
    exact content and path. Preserve a save/readback failure without claiming
    successful delivery or replacing the first task failure.
-4. Send the short completion notice separately from the saved report, with
+4. Only when the grant names an exact current trace transaction for you, perform
+   that bounded archival now, before terminal notice, and record the separate
+   receipt outside the report; otherwise leave archival to the named executor.
+5. Send the short completion notice separately from the saved report, with
    its status, exact location and any requested receipt/hash. Then stop.
 
 Report content and report delivery are separate: `Report persistence owner`
 and `Trace persistence` decide delivery under the
 [direct-write default](AP.md#direct-write-report-persistence). When they name
 you, write exactly that report file (and an authorized Planner's exact
-prompt) through steps 2–4 and no file outside the granted `Trace persistence`;
+prompt) through steps 2–5 and no file outside the granted `Trace persistence`;
 when native planning controls block writes, keep the complete report in the
 plan output and write it once the client permits within the same grant, never
 bypassing the control.

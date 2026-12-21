@@ -27,7 +27,8 @@ Every report has this compact core:
 4. start and end commit;
 5. changed files and purpose;
 6. tests and validation;
-7. commit and push result when authorized;
+7. commit and push result when authorized, with trace Git archival reported
+   only in the separate receipt;
 8. deviations, risks, or missing evidence;
 9. one smallest next step or review request;
 10. exactly one report justification: `new-mutation`, `new-evidence`,
@@ -133,7 +134,7 @@ Validation: source retrieval limitation preserved; report identity, absent
 destination and physical path checked; complete saved content read back before
 terminal notice. No build, runtime, fixture, or test suite was run.
 Git result: no fetch, stage, commit or push in either repository.
-Persistence: <report-path> saved and fully read back; archival awaits the Cooperator.
+Persistence: <report-path> saved and fully read back; archival awaits the separately authorized executor.
 Risk/limitation: source-review evidence is missing; no phase PASS is asserted.
 Smallest next step: Orchestrator resolves access to the exact source before renewal.
 Orchestration critique:
@@ -351,6 +352,7 @@ The compact core activates rather than weakens surface evidence:
 | planning or targeted revision | Planning Record and Plan-to-Execution fields |
 | independent acceptance or correction | Acceptance and Correction Record |
 | publication authority | exact expected/public ref, direct readback, commit/tree/path evidence |
+| Git-backed trace archival | Trace Git authority, separate Trace Git receipt, and first-add evidence |
 | deployment | exact accepted/deployed artifact, target, checks, recovery evidence |
 | production acceptance | behavior, reconciliation, owner/automated evidence, residual risk |
 | browser verification | Browser Stall Guard and Amended Expectation records |
@@ -428,7 +430,7 @@ protocol and declared project routes can be linked without copying them.
 | Negative authority | Exact excluded paths, forbidden commands, and prohibited scope |
 | Commands | Allowed and forbidden command classes |
 | Dependency authority | Install, update, lockfile, and runtime authority |
-| Git authority | Exact fetch, stage, commit, push, or read-only rule |
+| Git authority | Exact project-repository fetch, stage, commit, push, or read-only rule; trace Git archival uses the activated `Trace Git authority` delivery row |
 | Network authority | Public verification, provider calls, or no network |
 | Secret authority | Whether secret access is allowed; normally none |
 | Untrusted-content boundary | Governing instruction sources, data-under-analysis classes, and conflict behavior |
@@ -437,6 +439,9 @@ protocol and declared project routes can be linked without copying them.
 | Repository mutation | Mandatory mutation axis for the task's source repositories; see [Mutation Axes Record](#mutation-axes-record) |
 | Host/remote mutation | Mandatory mutation axis for machines, services, accounts, and external systems |
 | Trace persistence | Mandatory mutation axis for file writes into an activated trace, including a direct-written report |
+| Persistence basis | Activated per-artifact persister, observed capability, and relay reason; see [Cooperator Delivery and Trace Destination Record](#cooperator-delivery-and-trace-destination-record) |
+| Trace Git authority | Activated delivery-record row for Git-backed archival only; see the same record |
+| Trace Git receipt | Activated receipt outside the paired report; see the same record |
 
 #### Mutation Axes Record
 
@@ -453,6 +458,12 @@ An issued record holds one value per line. *Read-only* describes an axis whose
 value is `none`; `Repository mutation: none` never forbids a granted
 `Trace persistence` write. The axes agree with positive authority and the
 [delivery record](#cooperator-delivery-and-trace-destination-record).
+`Repository mutation` names the project's authorized source paths; trace
+artifact preparation belongs to `Trace persistence`. Project Git bookkeeping
+requires the project `Git authority`, trace Git archival requires the separate
+`Trace Git authority`, and a push additionally requires matching
+`Host/remote mutation` and network authority. No fourth mutation axis exists,
+and neither Git grant reaches the other repository.
 
 ### Evidence
 
@@ -759,6 +770,7 @@ An issued record contains one value rather than literal alternatives. The
 configured fields are absent when disposition is `not-used`. Configuration
 grants no status or authority. RF-19 and the delivery record distinguish exact
 artifact preparation from separately authorized Git archival after the outcome.
+A `not-used` disposition requires no archival route.
 
 ### Standard Markdown/Git Exchange Projection
 
@@ -794,7 +806,10 @@ Atomic first archival: yes
 
 Concrete project, date, and directory layout remains trace-owned. A filename,
 ordinal, archived record, or first-add commit is evidence only and never task,
-independence, acceptance, publication, or closure authority.
+independence, acceptance, publication, or closure authority. Successful first
+archival reuses this evidence in the separate
+[Trace Git receipt](#cooperator-delivery-and-trace-destination-record); a failed
+transaction reports the real stage reached and invents no success field.
 
 ### Validation Ladder Record
 
@@ -910,6 +925,44 @@ P5  Repository mutation: none -> never forbids granted trace persistence
 A failed rule is a Persistence defect under the
 [prompt satisfiability check](AP.md#prompt-satisfiability-check).
 
+Three rows are activated only as named. They never grant a write or a Git
+operation, and an issued row holds one concrete selection:
+
+```text
+Persistence basis: <actor, destination, observed capability and direct or relay reason for each applicable artifact>
+Trace Git authority: separate <exact grant reference> | <exact current trace transaction>
+Trace Git receipt: <executor, transaction identity, actual results, verification and limitations>
+```
+
+`Persistence basis` accompanies configured delivery and records, for each
+applicable artifact, its author, exact destination, observed capability, and
+direct or relay reason. P1–P5 apply equally to the Orchestrator-authored
+prompt and to additional activated artifacts: `Prompt persistence owner:
+ORCHESTRATOR` requires a capable permitted client recorded here, while any
+other prompt owner states its relay basis as in P2. Additional non-exchange
+artifacts use the author, persister, location, and handling of their
+[lifecycle record](ARTIFACT_LIFECYCLE.md#external-analytic-development-trace).
+
+`Trace Git authority` applies only to Git-backed archival. `separate <exact
+grant reference>` identifies an independently authorized executor and conveys
+no permission to the reading Worker. An exact current trace transaction is
+issued only to the executing Worker and spells out the bindings and
+individually permitted operations owned by
+[RF-19](AP.md#trace-git-authority): repository and physical root, origin fetch
+and push identities, executor, visibility, branch and full destination ref,
+local starting commit, expected archival parent, exact paths, commit subject,
+permitted operations, verification, and stop conditions. `Git authority`
+remains the project operation grant when both scopes exist; neither grant
+reaches the other repository, and explicit exclusions prevail over apparent
+permission. `Archival: wait-for-report` keeps archival a prerequisite
+condition; `Archival: allow-now` requires an already verified outcome. A
+Git-backed delivery names one concrete `Git publication owner` whose
+capability matches its `Trace Git authority` value.
+
+`Trace Git receipt` is recorded outside the paired report. A successful first
+archival reuses the first-add evidence above; a failed transaction reports the
+actual stage reached and invents no success field.
+
 The visible capsule required by [Communication Routing](AP.md#communication-routing)
 is presentation alongside the prompt or handout, not a second authority record.
 Its minimum includes emoji plus textual state, recipient/profile, actual fresh or
@@ -997,7 +1050,7 @@ Trace discovery: <trace-root>/<whole-directory>
 Trace project key: <trace-project-key>
 Trace logical-whole projection identity: <trace-whole-key>
 Trace authority: historical-evidence-only
-Trace archival owner: COOPERATOR
+Trace archival owner: ORCHESTRATOR
 Trace visibility: public
 Trace companion outcome: report
 Trace self-granted status: none
@@ -1005,13 +1058,15 @@ Cooperator delivery / trace destination: configured
 Downloadable prompt filename: 02_diagnostic.md
 Destination path: <trace-root>/<whole-directory>
 Report filename: 02_report.md
-Prompt persistence owner: COOPERATOR
+Prompt persistence owner: ORCHESTRATOR
 Report persistence owner: assigned WORKER
 Git publication owner: COOPERATOR
 Archival: wait-for-report
 Repository mutation: none
 Host/remote mutation: none
 Trace persistence: direct-write <report-path>
+Persistence basis: ORCHESTRATOR prompt <trace-root>/<whole-directory>/02_diagnostic.md direct-write, capable and permitted; assigned WORKER report <report-path> direct-write, capable and permitted
+Trace Git authority: separate <exact conditional trace Git grant naming the executor>
 
 Positive authority: bounded reads of the named source, AP and trace evidence,
 applicable instructions, and repository/path metadata. In addition, create the
@@ -1067,8 +1122,10 @@ once. Include the compact core, actual evidence, critique and real issues or
 none; do not copy another coordinate template. Finalize the content, save the
 exact file, read it all back and verify content/identity/path before the short
 separate completion notice. Return status, location and SHA-256 in that notice.
-The Cooperator archives the exact prompt/report pair together after the report
-exists; the Worker has no Git archival authority and does not assign report
+The named Git publication owner — here the Cooperator, explicitly retained as
+executor — archives the exact prompt/report pair together after the report
+exists under the separate trace Git grant. The Worker receives only that
+grant's reference, holds no trace Git authority, and does not assign report
 transcription to the Cooperator. The source-review result is
 non-independent and does not authorize a later phase.
 Authority expiry: terminal report, cancellation or supersession ends this grant.
@@ -1464,7 +1521,9 @@ commit, normal non-force push, checkpoint or backup, deployment, bounded
 operational acceptance probes, no-provider or bounded verification, restart
 persistence, and one terminal implementation report. A failed gate stops the
 sequence; credentials and private data remain protected. Its evidence remains
-non-independent.
+non-independent. Local staging and one commit are named individually; a push
+is included only when the grant separately names its destination and approved
+publication boundary, and withholding it leaves a verified local candidate.
 
 E3 may allow that implementation envelope while requiring `Independent
 acceptance: required-separate-fresh-worker`. The implementation Worker never
@@ -2514,8 +2573,9 @@ risk, cross-cutting scope, or safety requires it.
   commands, dependency, network, browser, secret, filesystem, and Git authority.
 - **Evidence**: repository gate, mandatory reading, accepted decisions, tests,
   direct behavior, diff, and public verification when authorized.
-- **Output**: implementation, validation, one commit and push when authorized,
-  and a report beginning `### Report for ORCHESTRATOR_CHAT`.
+- **Output**: implementation, validation, one local commit, a push only when
+  the grant separately specifies it, and a report beginning
+  `### Report for ORCHESTRATOR_CHAT`.
 - **Transition owner**: Orchestrator accepts, corrects, requests diagnostic, or
   starts another phase.
 - **Stopping rule**: stop on failed gates, missing authority, unsafe secrets,
@@ -2523,8 +2583,9 @@ risk, cross-cutting scope, or safety requires it.
   authority, or completed acceptance criteria and verification.
 
 The implementation prompt may combine related inspection, research,
-architecture recording, tests, documentation, one normal commit and push, and
-evidence reporting only when all serve the same primary outcome.
+architecture recording, tests, documentation, one normal commit and a
+separately specified push, and evidence reporting only when all serve the same
+primary outcome.
 
 After a separate preflight PASS, the implementation prompt includes exact
 verified state, approved mutation boundary, checkpoint or backup, rollback,
@@ -2742,7 +2803,7 @@ task. An AP Update Task that changes AP or adopts it in a consumer also names:
 - an activation snapshot of every active entry in the declared ledgers
   available to it, each with a disposition before closure, under
   [Standing Ledger Maintenance](AP.md#standing-ledger-maintenance);
-- fresh independent acceptance of the exact AP candidate;
+- fresh independent acceptance of the exact local AP candidate commit;
 - publication as a separate step;
 - one separate pin grant per consumer; and
 - any consumer file that pins the AP commit, updated atomically with the `.ap`

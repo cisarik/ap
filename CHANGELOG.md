@@ -7,6 +7,23 @@ remains the sole live normative protocol.
 
 ## Unreleased
 
+- Added direct persistence of Orchestrator-authored trace artifacts, a trace
+  Git authority lane with a separate receipt, a bounded Worker archival
+  exception, and an optional project push inside one implementation grant
+  under [ADR-0027](docs/adr/0027-trace-persistence-and-bounded-git-authority.md):
+  on an activated trace a capable, permitted Orchestrator persists its own
+  prompts, append-once notes, handouts, and authored evidence; a Git-backed
+  exchange requires a capable executor with an exact conditional trace Git
+  grant before issuance; a trace grant and a project grant each bind one
+  repository and never transfer; the delivery record gains the activated rows
+  `Persistence basis`, `Trace Git authority`, and `Trace Git receipt`; and
+  the four prompt satisfiability comparisons cover Git executors,
+  repositories, and archival routes. The standard report header, three
+  coordinates, three mutation axes, executable, managed block, schema v1,
+  consumer pins, and historical ADR bodies are unchanged. This entry records a
+  local implementation candidate; independent acceptance, publication,
+  consumer adoption, and logical-whole closure remain separate evidence.
+
 - Added run-scoped orchestration and direct-write report persistence under
   [ADR-0026](docs/adr/0026-run-scoped-orchestration-mutation-axes-and-direct-write-reports.md):
   an Orchestrator session scope (`logical-whole | development-run`,

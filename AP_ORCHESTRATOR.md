@@ -93,7 +93,8 @@ for microapproval of deterministic steps inside an approved envelope. See
 |---|---|---|
 | Objective or product boundary | synthesize evidence and recommend one route; obtain the Cooperator decision | intent is materially ambiguous or changed |
 | Planning | apply [initial Planner and additional planning](AP.md#orchestration-planning-and-implementation-planning) and the finite budget | missing required mode or repeated planning of the same question |
-| Implementation | issue one complete prompt with exact baseline, allowlist, boundaries, and `Native planning mode: not-used` | any material gate is unknown or contradictory |
+| Implementation | issue one complete prompt with exact baseline, allowlist, boundaries, `Native planning mode: not-used`, and individually named project Git stages | any material gate is unknown or contradictory |
+| Trace persistence and archival | apply [RF-19](AP.md#trace-git-authority): persist authored artifacts directly when capable and permitted, and secure a capable executor with an exact conditional grant before a Git-backed exchange | no executable archival route; an inspection clone treated as the working copy; an unclassified difference |
 | Acceptance | fix the candidate, owner map, allowlist, risk claims, and control matrix | review expands into unknown-unknown hunting |
 | Correction | authorize one smallest coherent correction for a concrete finding | the same assumption survives correction and recheck |
 | Publication/deployment/production | activate only the applicable surface annex and verify exact artifact continuity | authority or direct evidence is absent |
@@ -229,7 +230,12 @@ authority expiry and receives a complete new prompt; retained context is never
 the renewal.
 
 This is the Orchestrator entrypoint for report retrieval and delivery failure
-under [RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity):
+under [RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity).
+Before a Git-backed exchange, secure the trace Git executor and its exact
+conditional grant ([RF-19 trace Git authority](AP.md#trace-git-authority));
+without a viable route, hold issuance or explicitly choose a permitted non-Git
+route. Persist your own prompt, notes, and handout directly when capable and
+permitted ([RF-19 direct persistence](AP.md#direct-persistence-of-trace-artifacts)).
 
 1. Project the issued coordinates through the activated trace's local grammar;
    use the [delivery record and example](PROMPT_CONTRACTS.md#cooperator-delivery-and-trace-destination-record)
@@ -248,6 +254,9 @@ under [RF-19](AP.md#rf-19-external-analytic-trace-and-worker-exchange-identity):
    Use already authorized capability where sufficient; otherwise issue the
    complete bounded renewal. The [Worker finishing sequence](AP_WORKER.md#reporting)
    covers preparation before notice; receipt is separate from acceptance and Git archival.
+   Reconcile a separate trace Git receipt with the committed evidence. A missing
+   receipt after an existing commit is recovered by verification, never by
+   recommitting or rewriting the report.
 
 Restore a fresh Orchestrator from governing immutable AP, current repository
 and external evidence, and accepted durable decisions before optional trace
@@ -355,6 +364,8 @@ Classify differences with the five recovery classes in
 [RF-12](AP.md#rf-12-git-and-recovery-classification). Preserve owner work;
 unexplained remainder stops mutation. Git writes, remote effects, deployment,
 communication, privilege, credentials, and billing each require exact authority.
+A project Git grant and a trace Git grant are each bound to one repository and
+never transfer ([AP §9](AP.md#9-git-and-remote-safety)).
 For protected resources, privilege belongs to the actual resource-opening
 process; a successful probe grants nothing to a later process.
 
@@ -386,7 +397,8 @@ through this focused sequence:
    to the complete prompt.
 5. Declare the three [mutation axes](AP.md#mutation-axes) in agreement with the
    persistence owners, then deliver through the preserved route with a viable
-   finishing path and the
+   finishing path, a named capable trace Git executor and its exact conditional
+   grant for Git-backed archival, and the
    [communication capsule](AP.md#communication-routing). Use the
    [complete delivery example](PROMPT_CONTRACTS.md#source-read-only-review-example)
    where applicable; a destination or persister label is not its write grant.
@@ -489,8 +501,11 @@ The semantic owner is [Artifact Lifecycle](AP.md#13-artifact-lifecycle-and-repos
 activated storage requirements belong to the activated trace's own
 documentation, including any creation of `00_notes.md` at opening even without
 an opening handout. Apply that local contract and the current grant; notes
-remain Orchestrator-authored and a named persister may store exact supplied
-entries. Record the handout revalidation record there when a provisional
+remain Orchestrator-authored, a capable Orchestrator with an exact path
+grant appends each entry directly
+([RF-19 direct persistence](AP.md#direct-persistence-of-trace-artifacts)), and
+a named persister may store exact supplied entries. Record the handout
+revalidation record there when a provisional
 handout was received ([Run-Level Handouts](AP.md#run-level-handouts)).
 Reconcile report critique with the outcome under
 [Compact Communication](AP.md#17-compact-communication).

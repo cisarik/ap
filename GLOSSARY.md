@@ -112,6 +112,10 @@ Follow the linked AP rule family and structural contracts for exact behavior.
 | Provisional handout | Restoration handout marked `Handout status: provisional`, written before its whole opens and frozen afterward; see [Run-Level Handouts](AP.md#run-level-handouts). |
 | Handout revalidation record | Per-whole record of usable, stale, and unrevalidated handout facts made before the first Planner; see [PROMPT_CONTRACTS.md](PROMPT_CONTRACTS.md#handout-revalidation-record). |
 | Direct-write report persistence | Default in which the capable assigned Worker writes and reads back its own exact trace report; see [RF-19](AP.md#direct-write-report-persistence). |
+| Direct persistence of trace artifacts | Default in which a capable, permitted Orchestrator writes and reads back its own prompts, notes, handouts, and authored evidence; see [RF-19](AP.md#direct-persistence-of-trace-artifacts). |
+| Trace Git authority | Activated delivery row holding either a reference to a separately authorized executor's grant or the exact trace transaction granted to the executing Worker; never project Git permission; see [RF-19](AP.md#trace-git-authority). |
+| Trace Git receipt | Separate record of a trace archival transaction's executor, stage reached, first-add evidence, push disposition, and verification; kept outside the paired report. |
+| Worker archival exception | Separately granted window in which a capable Worker outside planning and independent review archives its own verified pair before terminal notice; see [RF-19](AP.md#worker-archival-exception). |
 | Pattern Library | First-class universal advisory [PROMPT_ENGINEERING_PATTERNS.md](PROMPT_ENGINEERING_PATTERNS.md) projection; not a second protocol or generator. |
 | Artifact Relationship | Structural, operational, advisory, explanatory, historical, executable, or consumer relationship to AP. |
 

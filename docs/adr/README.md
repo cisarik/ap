@@ -38,6 +38,7 @@ Programming.
 | [0024](0024-reliable-execution-and-cooperator-experience.md) | Reliable execution and Cooperator experience | Accepted | Refines issuance consistency, object-bound expectations and stop/finishing scope; groups existing task content and supplies complete delivery/report examples; no executable, structural spelling or consumer-pin change |
 | [0025](0025-chatorchestrator-offline-bundle-transport.md) | ChatOrchestrator offline bundle transport | Accepted | Adds ChatOrchestrator exact-committed bundle evidence and `ap bundle`; partially supersedes ADR-0023's first-manual Planner delivery rule only; other actors keep normal Git/GitHub |
 | [0026](0026-run-scoped-orchestration-mutation-axes-and-direct-write-reports.md) | Run-scoped orchestration, mutation axes, and direct-write report persistence | Accepted | Adds an Orchestrator session scope, run maps and provisional handouts, mutation axes, a direct-write report default, the prompt satisfiability check, consumed coordinates, and standing ledger maintenance; partially supersedes ADR-0023's default-free persistence and the earlier activation-snapshot scope only |
+| [0027](0027-trace-persistence-and-bounded-git-authority.md) | Trace persistence and bounded Git authority | Implementation candidate | Adds direct persistence of Orchestrator-authored trace artifacts, a trace Git authority lane with a separate receipt, the bounded Worker archival exception, and an optional project push in one grant; partially supersedes ADR-0022's Worker non-archival wording and the Cooperator-default trace Git sentence in RF-19 only; local candidate with no independent acceptance, publication, or closure claim |
 
 ADR-0009 permits only an explicit bounded parallel exception. It does not
 supersede fresh sequential independent audit or the remaining decisions in
@@ -151,6 +152,19 @@ activation-snapshot scope in `AP.md` §13. Historical ADR bodies, the
 executable, managed block and schema v1 remain unchanged. Accepted design
 status does not certify the local candidate, publication, consumer adoption,
 or closure.
+
+ADR-0027 records an implementation candidate. It completes the persistence
+default for Orchestrator-authored trace artifacts, separates trace Git
+authority from project Git authority with one repository per grant, requires
+a capable executor and an exact conditional grant before a Git-backed
+exchange, and permits a separately authorized capable Worker to archive its
+own verified pair before terminal notice with a separate receipt. It
+partially supersedes ADR-0022's Worker non-archival wording and the
+Cooperator-default trace Git sentence in RF-19, retaining ADR-0023's separate
+authorship, persistence, reconciliation, and Git ownership. Historical ADR
+bodies, the executable, managed block, schema v1, and consumer pins remain
+unchanged. Implementation candidate status records no independent acceptance,
+publication, consumer adoption, or closure.
 
 ## Lifecycle Rule
 
